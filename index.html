@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YUVAMITRA ChitFund - Member Portal</title>
+    <style>
+        :root {
+            --color-primary: #1e40af;
+            --color-primary-hover: #1e3a8a;
+            --color-secondary: #0d9488;
+            --color-success: #059669;
+            --color-warning: #d97706;
+            --color-danger: #dc2626;
+            --color-bg: #f8fafc;
+            --color-surface: #ffffff;
+            --color-text: #1e293b;
+            --color-text-light: #64748b;
+            --color-border: #e2e8f0;
+            --color-focus: rgba(30, 64, 175, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--color-text);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1e3a8a 100%);
+            padding: 1rem 2rem;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .navbar-menu button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-menu button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: white;
+        }
+
+        .navbar-menu button.active {
+            background: white;
+            color: var(--color-primary);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .header-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .header-content {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .logo-box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .header-info h1 {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .header-info p {
+            color: var(--color-text-light);
+            font-size: 1rem;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1e3a8a 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+            text-align: center;
+        }
+
+        .summary-card.secondary {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #059669 100%);
+        }
+
+        .summary-card h3 {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .summary-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1e3a8a 100%);
+            color: white;
+            padding: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header.secondary {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #059669 100%);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: var(--color-focus);
+            box-shadow: 0 0 0 3px var(--color-focus);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1e3a8a 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(13, 148, 136, 0.3);
+        }
+
+        .btn-success {
+            background: var(--color-success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--color-danger);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .table thead {
+            background: var(--color-border);
+        }
+
+        .table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            color: var(--color-text);
+            border-bottom: 2px solid #cbd5e1;
+        }
+
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .table tbody tr:hover {
+            background: var(--color-focus);
+        }
+
+        .member-item {
+            background: var(--color-focus);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .member-item.paid {
+            border-left-color: var(--color-success);
+            background: rgba(5, 150, 105, 0.05);
+        }
+
+        .member-item.pending {
+            border-left-color: var(--color-warning);
+            background: rgba(217, 119, 6, 0.05);
+        }
+
+        .member-info h4 {
+            margin-bottom: 0.25rem;
+            color: var(--color-text);
+        }
+
+        .member-info p {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        .member-amount {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+        }
+
+        .amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-badge.paid {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-badge.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-badge.overdue {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .calendar-day-label {
+            text-align: center;
+            font-weight: 700;
+            padding: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            border: 2px solid var(--color-border);
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .calendar-day:hover {
+            border-color: var(--color-primary);
+            background: var(--color-focus);
+        }
+
+        .calendar-day.collection {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #059669 100%);
+            color: white;
+            border-color: var(--color-secondary);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--color-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text-light);
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--color-text-light);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            margin-bottom: -2px;
+        }
+
+        .tab-btn.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .calculator {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .calc-display {
+            grid-column: 1 / -1;
+            background: var(--color-text);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            text-align: right;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            word-break: break-all;
+        }
+
+        .calc-btn {
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--color-border);
+            color: var(--color-text);
+            transition: all 0.2s ease;
+        }
+
+        .calc-btn:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .calc-btn.operator {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .calc-btn.equals {
+            background: var(--color-secondary);
+            color: white;
+        }
+
+        .calc-btn.clear {
+            background: var(--color-danger);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-box {
+            background: var(--color-focus);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .stat-box h4 {
+            color: var(--color-text-light);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--color-text-light);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .print-section {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .navbar,
+            .action-buttons,
+            .tab-buttons,
+            .btn-print,
+            .btn-export {
+                display: none;
+            }
+
+            .print-section {
+                display: block;
+            }
+        }
+
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .navbar-menu {
+                gap: 0.5rem;
+            }
+
+            .navbar-menu button {
+                padding: 0.4rem 0.7rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+
+            .navbar {
+                padding: 0.8rem 1rem;
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+
+            .navbar-menu {
+                width: 100%;
+                gap: 0.3rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .navbar-menu button {
+                padding: 0.35rem 0.6rem;
+                font-size: 0.75rem;
+                flex: 1;
+                min-width: 70px;
+            }
+
+            .container {
+                margin: 1rem auto;
+                padding: 0 0.5rem;
+            }
+
+            .header-section {
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .header-content {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .logo-box {
+                width: 80px;
+                height: 80px;
+                font-size: 1.5rem;
+                margin: 0 auto;
+            }
+
+            .header-info h1 {
+                font-size: 1.5rem;
+                margin-bottom: 0.3rem;
+            }
+
+            .header-info p {
+                font-size: 0.85rem;
+            }
+
+            .summary-cards {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+
+            .summary-card {
+                padding: 1rem;
+            }
+
+            .summary-card h3 {
+                font-size: 0.8rem;
+            }
+
+            .summary-card .value {
+                font-size: 1.5rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .card {
+                border-radius: 10px;
+            }
+
+            .card-header {
+                padding: 1rem;
+                font-size: 1.1rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .card-header button {
+                width: 100%;
+            }
+
+            .card-body {
+                padding: 1rem;
+            }
+
+            .member-item {
+                padding: 0.75rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .member-info h4 {
+                font-size: 1rem;
+            }
+
+            .member-info p {
+                font-size: 0.8rem;
+            }
+
+            .member-amount {
+                align-items: flex-start;
+                width: 100%;
+            }
+
+            .member-amount button {
+                width: 100%;
+            }
+
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group {
+                margin-bottom: 1rem;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 0.6rem;
+                font-size: 0.95rem;
+            }
+
+            .btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .btn-sm {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+
+            .table {
+                font-size: 0.85rem;
+            }
+
+            .table th {
+                padding: 0.75rem;
+                font-size: 0.85rem;
+            }
+
+            .table td {
+                padding: 0.75rem;
+                font-size: 0.85rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            .stat-box {
+                padding: 0.75rem;
+            }
+
+            .stat-box h4 {
+                font-size: 0.75rem;
+            }
+
+            .stat-box .value {
+                font-size: 1.2rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+                max-width: 500px;
+            }
+
+            .modal-header {
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+            }
+
+            .calculator {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .calc-display {
+                font-size: 1.3rem;
+                padding: 0.75rem;
+            }
+
+            .calc-btn {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .tab-buttons {
+                flex-wrap: wrap;
+                gap: 0.3rem;
+            }
+
+            .tab-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .calendar {
+                gap: 0.3rem;
+            }
+
+            .calendar-day {
+                font-size: 0.9rem;
+                border-width: 1px;
+            }
+
+            .calendar-day-label {
+                font-size: 0.8rem;
+                padding: 0.3rem;
+            }
+
+            .success-message {
+                padding: 0.75rem;
+                font-size: 0.9rem;
+                margin-bottom: 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 0.6rem 0.5rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.2rem;
+                letter-spacing: 0;
+            }
+
+            .navbar-menu button {
+                padding: 0.3rem 0.5rem;
+                font-size: 0.7rem;
+                min-width: 60px;
+            }
+
+            .container {
+                margin: 0.8rem auto;
+                padding: 0 0.25rem;
+            }
+
+            .header-section {
+                padding: 0.8rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .logo-box {
+                width: 70px;
+                height: 70px;
+                font-size: 1.2rem;
+            }
+
+            .header-info h1 {
+                font-size: 1.2rem;
+            }
+
+            .header-info p {
+                font-size: 0.75rem;
+            }
+
+            .summary-card {
+                padding: 0.8rem;
+            }
+
+            .summary-card .value {
+                font-size: 1.3rem;
+            }
+
+            .card-header {
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+
+            .card-body {
+                padding: 0.8rem;
+            }
+
+            .member-item {
+                padding: 0.6rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .member-info h4 {
+                font-size: 0.95rem;
+            }
+
+            .table th,
+            .table td {
+                padding: 0.5rem;
+                font-size: 0.75rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 0.6rem;
+            }
+
+            .stat-box {
+                padding: 0.6rem;
+            }
+
+            .stat-box .value {
+                font-size: 1.1rem;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .btn {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .modal-content {
+                width: 98%;
+                padding: 1.2rem;
+            }
+
+            .modal-header {
+                font-size: 1.1rem;
+            }
+
+            .calc-btn {
+                padding: 0.7rem;
+                font-size: 0.8rem;
+            }
+
+            .tab-btn {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">💰 YUVAMITRA ChitFund</div>
+        <ul class="navbar-menu">
+            <li><button class="nav-btn active" onclick="switchTab('dashboard')">Dashboard</button></li>
+            <li><button class="nav-btn" onclick="switchTab('members')">Members</button></li>
+            <li><button class="nav-btn" onclick="switchTab('collection')">Collection</button></li>
+            <li><button class="nav-btn" onclick="switchTab('reports')">Reports</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-section active">
+            <div class="header-section">
+                <div class="header-content">
+                    <div class="logo-box">YC</div>
+                    <div class="header-info">
+                        <h1>YUVAMITRA ChitFund</h1>
+                        <p>Complete Chit Fund Management System | Weekly Collections</p>
+                    </div>
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <h3>Total Members</h3>
+                            <div class="value" id="totalMembers">30</div>
+                        </div>
+                        <div class="summary-card secondary">
+                            <h3>Total Collection</h3>
+                            <div class="value" id="totalCollection">₹0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-message" id="successMessage"></div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-header">📅 Collection Calendar - Weekly Schedule</div>
+                    <div class="card-body">
+                        <div id="collectionCalendar"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header secondary">📊 Quick Statistics</div>
+                    <div class="card-body">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <h4>This Week</h4>
+                                <div class="value" id="weekCollection">₹0</div>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Collected</h4>
+                                <div class="value" id="collectedMembers">0</div>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Pending</h4>
+                                <div class="value" id="pendingMembers">0</div>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Overdue</h4>
+                                <div class="value" id="overdueMembers">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">👥 Recent Collections
+                    <button class="btn btn-secondary btn-sm" onclick="downloadCollectionPDF()">📥 Download PDF</button>
+                </div>
+                <div class="card-body">
+                    <div id="recentCollections"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Members Tab -->
+        <div id="members" class="tab-section">
+            <div class="card">
+                <div class="card-header">👥 Manage Members
+                    <button class="btn btn-primary btn-sm" onclick="openMemberModal()">➕ Add Member</button>
+                </div>
+                <div class="card-body">
+                    <div id="membersList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Collection Tab -->
+        <div id="collection" class="tab-section">
+            <div class="card">
+                <div class="card-header secondary">💵 Record Weekly Collection
+                    <button class="btn btn-primary btn-sm" onclick="openCollectionModal()">➕ Add Collection</button>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Member</th>
+                                <th>Amount</th>
+                                <th>Week</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="collectionTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-section">
+            <div class="card">
+                <div class="card-header">📈 Collection Reports
+                    <button class="btn btn-secondary btn-sm" onclick="downloadPDF()">📥 Download PDF</button>
+                </div>
+                <div class="card-body">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" onclick="switchReport('summary')">Summary</button>
+                        <button class="tab-btn" onclick="switchReport('detailed')">Detailed</button>
+                        <button class="tab-btn" onclick="switchReport('weekly')">Weekly Breakdown</button>
+                    </div>
+
+                    <div id="summary" class="tab-content active">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Total Members</strong></td>
+                                    <td id="rpt-total-members">30</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total Collection Target</strong></td>
+                                    <td id="rpt-target">₹0</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total Collected</strong></td>
+                                    <td id="rpt-collected">₹0</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pending Amount</strong></td>
+                                    <td id="rpt-pending">₹0</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Collection %</strong></td>
+                                    <td id="rpt-percentage">0%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="detailed" class="tab-content">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Collections</th>
+                                    <th>Collected Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detailedReport">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="weekly" class="tab-content">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Week</th>
+                                    <th>Total Collection</th>
+                                    <th>Members Paid</th>
+                                    <th>Collection %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="weeklyReport">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Tab -->
+        <div id="calculator" class="tab-section">
+            <div class="card">
+                <div class="card-header secondary">🧮 Chit Fund Calculator</div>
+                <div class="card-body">
+                    <div style="max-width: 400px;">
+                        <div class="calc-display" id="calcDisplay">0</div>
+                        <div class="calculator">
+                            <button class="calc-btn clear" onclick="calcClear()">C</button>
+                            <button class="calc-btn operator" onclick="calcInput('/')">/</button>
+                            <button class="calc-btn operator" onclick="calcInput('*')">×</button>
+                            <button class="calc-btn operator" onclick="calcBackspace()">←</button>
+
+                            <button class="calc-btn" onclick="calcInput('7')">7</button>
+                            <button class="calc-btn" onclick="calcInput('8')">8</button>
+                            <button class="calc-btn" onclick="calcInput('9')">9</button>
+                            <button class="calc-btn operator" onclick="calcInput('-')">-</button>
+
+                            <button class="calc-btn" onclick="calcInput('4')">4</button>
+                            <button class="calc-btn" onclick="calcInput('5')">5</button>
+                            <button class="calc-btn" onclick="calcInput('6')">6</button>
+                            <button class="calc-btn operator" onclick="calcInput('+')">+</button>
+
+                            <button class="calc-btn" onclick="calcInput('1')">1</button>
+                            <button class="calc-btn" onclick="calcInput('2')">2</button>
+                            <button class="calc-btn" onclick="calcInput('3')">3</button>
+                            <button class="calc-btn" onclick="calcInput('.')">.</button>
+
+                            <button class="calc-btn" onclick="calcInput('0')" style="grid-column: span 2;">0</button>
+                            <button class="calc-btn equals" onclick="calcEqual()" style="grid-column: span 2;">=</button>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--color-border);">
+                        <h3 style="margin-bottom: 1rem;">Chit Fund Calculations</h3>
+                        <div class="form-group">
+                            <label>Chit Value (₹)</label>
+                            <input type="number" id="chitValue" placeholder="Enter chit value" onchange="calculateChitDetails()">
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Members</label>
+                            <input type="number" id="numMembers" placeholder="Enter number of members" onchange="calculateChitDetails()">
+                        </div>
+                        <div class="form-group">
+                            <label>Duration (Months)</label>
+                            <input type="number" id="duration" placeholder="Enter duration" onchange="calculateChitDetails()">
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <h4>Monthly Per Member</h4>
+                                <div class="value" id="monthlyPerMember">₹0</div>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Total Amount</h4>
+                                <div class="value" id="totalAmount">₹0</div>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Interest Range</h4>
+                                <div class="value" id="interestRange">0-5%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Member Modal -->
+    <div class="modal" id="memberModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>Add New Member</span>
+                <button class="close-btn" onclick="closeMemberModal()">✕</button>
+            </div>
+            <form id="memberForm" onsubmit="addMember(event)">
+                <div class="form-group">
+                    <label>Member Name</label>
+                    <input type="text" id="memberName" required>
+                </div>
+                <div class="input-row">
+                    <div class="form-group">
+                        <label>Monthly Amount (₹)</label>
+                        <input type="number" id="memberAmount" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Join Date</label>
+                        <input type="date" id="memberJoinDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="memberStatus">
+                        <option>Active</option>
+                        <option>Inactive</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Add Member</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Collection Modal -->
+    <div class="modal" id="collectionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>Record Collection</span>
+                <button class="close-btn" onclick="closeCollectionModal()">✕</button>
+            </div>
+            <form id="collectionForm" onsubmit="addCollection(event)">
+                <div class="form-group">
+                    <label>Select Member</label>
+                    <select id="collectionMember" required>
+                        <option value="">Choose a member...</option>
+                    </select>
+                </div>
+                <div class="input-row">
+                    <div class="form-group">
+                        <label>Amount (₹)</label>
+                        <input type="number" id="collectionAmount" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Week Number (1-52)</label>
+                        <input type="number" id="collectionWeek" min="1" max="52" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Collection Date</label>
+                    <input type="date" id="collectionDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="collectionStatus">
+                        <option>Paid</option>
+                        <option>Pending</option>
+                        <option>Overdue</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Notes (Optional)</label>
+                    <textarea id="collectionNotes" rows="3" placeholder="Add any notes or remarks..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-secondary" style="width: 100%;" id="submitBtn">Record Collection</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize data with sample members and 1-year tracking
+        function initializeData() {
+            const sampleMembers = [
+                { id: 1, name: 'BALAJI', status: 'Active' },
+                { id: 2, name: 'RESHMA', status: 'Active' },
+                { id: 3, name: 'BALETTAN', status: 'Active' },
+                { id: 4, name: 'SONIYA', status: 'Active' },
+                { id: 5, name: 'SANJAY KC APPU', status: 'Active' },
+                { id: 6, name: 'SARANYA', status: 'Active' },
+                { id: 7, name: 'SANGEETH', status: 'Active' },
+                { id: 8, name: 'ABHISHEK', status: 'Active' },
+                { id: 9, name: 'MEERA', status: 'Active' },
+                { id: 10, name: 'IDO', status: 'Active' },
+                { id: 11, name: 'KR', status: 'Active' },
+                { id: 12, name: 'MANIKANDAN', status: 'Active' },
+                { id: 13, name: 'VIPINDAS', status: 'Active' },
+                { id: 14, name: 'BINOY', status: 'Active' },
+                { id: 15, name: 'PRIJESH', status: 'Active' },
+                { id: 16, name: 'PRAVEENA', status: 'Active' },
+                { id: 17, name: 'ANILKUMAR', status: 'Active' },
+                { id: 18, name: 'MUKIL', status: 'Active' },
+                { id: 19, name: 'AMAL', status: 'Active' },
+                { id: 20, name: 'ANEESHA', status: 'Active' },
+                { id: 21, name: 'SRUJI', status: 'Active' },
+                { id: 22, name: 'KUTTAN', status: 'Active' },
+                { id: 23, name: 'DHANUMA', status: 'Active' },
+                { id: 24, name: 'AJI', status: 'Active' },
+                { id: 25, name: 'PRASANTHI', status: 'Active' },
+                { id: 26, name: 'RAJESH', status: 'Active' },
+                { id: 27, name: 'ASHOKAN', status: 'Active' },
+                { id: 28, name: 'ANJU', status: 'Active' },
+                { id: 29, name: 'VINU', status: 'Active' },
+                { id: 30, name: 'BINDHU', status: 'Active' }
+            ];
+
+            if (!localStorage.getItem('members')) {
+                localStorage.setItem('members', JSON.stringify(sampleMembers));
+            }
+            if (!localStorage.getItem('collections')) {
+                localStorage.setItem('collections', JSON.stringify([]));
+            }
+        }
+
+        function getMembers() {
+            return JSON.parse(localStorage.getItem('members') || '[]');
+        }
+
+        function getCollections() {
+            return JSON.parse(localStorage.getItem('collections') || '[]');
+        }
+
+        function saveMembers(members) {
+            localStorage.setItem('members', JSON.stringify(members));
+        }
+
+        function saveCollections(collections) {
+            localStorage.setItem('collections', JSON.stringify(collections));
+        }
+
+        function switchTab(tabName) {
+            // Remove active from all tabs and buttons
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Add active to selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active to clicked button
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent.includes('Dashboard') && tabName === 'dashboard') btn.classList.add('active');
+                if (btn.textContent.includes('Members') && tabName === 'members') btn.classList.add('active');
+                if (btn.textContent.includes('Collection') && tabName === 'collection') btn.classList.add('active');
+                if (btn.textContent.includes('Reports') && tabName === 'reports') btn.classList.add('active');
+            });
+
+            // Load tab-specific data
+            if (tabName === 'dashboard') {
+                updateDashboard();
+            } else if (tabName === 'reports') {
+                updateReports();
+            } else if (tabName === 'members') {
+                displayMembers();
+            } else if (tabName === 'collection') {
+                displayCollections();
+            }
+        }
+
+        function displayMembers() {
+            const members = getMembers();
+            const membersList = document.getElementById('membersList');
+            const memberSelect = document.getElementById('collectionMember');
+
+            memberSelect.innerHTML = '<option value="">Choose a member...</option>';
+
+            if (members.length === 0) {
+                membersList.innerHTML = '<div class="empty-state"><div class="empty-state-icon">👥</div><p>No members added yet</p></div>';
+                return;
+            }
+
+            membersList.innerHTML = members.map(member => `
+                <div class="member-item">
+                    <div class="member-info">
+                        <h4>${member.name}</h4>
+                    </div>
+                    <div class="member-amount">
+                        <button class="btn btn-danger btn-sm" onclick="deleteMember(${member.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+
+            memberSelect.innerHTML += members.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+        }
+
+        function openMemberModal() {
+            document.getElementById('memberModal').classList.add('active');
+            document.getElementById('memberForm').reset();
+        }
+
+        function closeMemberModal() {
+            document.getElementById('memberModal').classList.remove('active');
+            document.getElementById('memberForm').reset();
+        }
+
+        function addMember(e) {
+            e.preventDefault();
+            const members = getMembers();
+            const newMember = {
+                id: Math.max(...members.map(m => m.id), 0) + 1,
+                name: document.getElementById('memberName').value,
+                status: document.getElementById('memberStatus').value
+            };
+
+            members.push(newMember);
+            saveMembers(members);
+            showSuccessMessage('✅ Member added successfully!');
+            closeMemberModal();
+            displayMembers();
+            updateDashboard();
+        }
+
+        function deleteMember(id) {
+            if (confirm('Are you sure?')) {
+                let members = getMembers();
+                members = members.filter(m => m.id !== id);
+                saveMembers(members);
+                displayMembers();
+                updateDashboard();
+            }
+        }
+
+        function displayCollections() {
+            const collections = getCollections();
+            const members = getMembers();
+            const tbody = document.getElementById('collectionTable');
+
+            if (collections.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem;">No collections recorded yet</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = collections.map(c => {
+                const member = members.find(m => m.id == c.memberId);
+                return `
+                    <tr>
+                        <td>${c.date}</td>
+                        <td>${member ? member.name : 'Unknown'}</td>
+                        <td>₹${c.amount}</td>
+                        <td>Week ${c.week}</td>
+                        <td><span class="status-badge ${c.status.toLowerCase()}">${c.status}</span></td>
+                        <td>
+                            <button class="btn btn-primary btn-sm" onclick="editCollection(${c.id})">Edit</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteCollection(${c.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openCollectionModal() {
+            document.getElementById('collectionModal').classList.add('active');
+            document.getElementById('collectionModal').removeAttribute('data-edit-id');
+            const headerSpan = document.querySelector('#collectionModal .modal-header span');
+            headerSpan.textContent = 'Record Collection';
+            
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('collectionDate').value = today;
+            const weekNum = Math.ceil(new Date().getDate() / 7);
+            document.getElementById('collectionWeek').value = weekNum;
+            document.getElementById('submitBtn').textContent = 'Record Collection';
+            document.getElementById('collectionForm').reset();
+            displayMembers();
+        }
+
+        function closeCollectionModal() {
+            document.getElementById('collectionModal').classList.remove('active');
+            document.getElementById('collectionModal').removeAttribute('data-edit-id');
+            document.getElementById('collectionForm').reset();
+        }
+
+        function editCollection(id) {
+            const collections = getCollections();
+            const collection = collections.find(c => c.id === id);
+            
+            if (collection) {
+                document.getElementById('collectionMember').value = collection.memberId;
+                document.getElementById('collectionAmount').value = collection.amount;
+                document.getElementById('collectionWeek').value = collection.week;
+                document.getElementById('collectionDate').value = collection.date;
+                document.getElementById('collectionStatus').value = collection.status;
+                document.getElementById('collectionModal').setAttribute('data-edit-id', id);
+                
+                const headerSpan = document.querySelector('#collectionModal .modal-header span');
+                headerSpan.textContent = 'Edit Collection Details';
+                
+                document.getElementById('collectionModal').classList.add('active');
+            }
+        }
+
+        function addCollection(e) {
+            e.preventDefault();
+            const collections = getCollections();
+            const editId = document.getElementById('collectionModal').getAttribute('data-edit-id');
+            
+            const collectionData = {
+                memberId: parseInt(document.getElementById('collectionMember').value),
+                amount: parseFloat(document.getElementById('collectionAmount').value),
+                week: parseInt(document.getElementById('collectionWeek').value),
+                date: document.getElementById('collectionDate').value,
+                status: document.getElementById('collectionStatus').value
+            };
+
+            if (editId) {
+                // Update existing collection
+                const index = collections.findIndex(c => c.id == editId);
+                if (index !== -1) {
+                    collections[index] = { ...collections[index], ...collectionData };
+                    showSuccessMessage('Collection updated successfully!');
+                }
+            } else {
+                // Add new collection
+                const newCollection = {
+                    id: Math.max(...collections.map(c => c.id), 0) + 1,
+                    ...collectionData,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                };
+                collections.push(newCollection);
+                showSuccessMessage('Collection recorded successfully!');
+            }
+
+            saveCollections(collections);
+            showSuccessMessage('✅ ' + (editId ? 'Collection updated' : 'Collection recorded') + ' successfully!');
+            closeCollectionModal();
+            displayCollections();
+            updateDashboard();
+        }
+
+        function deleteCollection(id) {
+            if (confirm('Are you sure?')) {
+                let collections = getCollections();
+                collections = collections.filter(c => c.id !== id);
+                saveCollections(collections);
+                displayCollections();
+                updateDashboard();
+            }
+        }
+
+        function updateDashboard() {
+            const members = getMembers();
+            const collections = getCollections();
+
+            document.getElementById('totalMembers').textContent = members.length;
+
+            const totalCollected = collections.reduce((sum, c) => sum + c.amount, 0);
+            document.getElementById('totalCollection').textContent = '₹' + totalCollected.toLocaleString();
+
+            const today = new Date();
+            const weekStart = new Date(today.setDate(today.getDate() - today.getDay()));
+            const weekCollections = collections.filter(c => new Date(c.date) >= weekStart);
+            const weekTotal = weekCollections.reduce((sum, c) => sum + c.amount, 0);
+            document.getElementById('weekCollection').textContent = '₹' + weekTotal.toLocaleString();
+
+            const paidCount = collections.filter(c => c.status === 'Paid').length;
+            document.getElementById('collectedMembers').textContent = paidCount;
+
+            const pendingCount = collections.filter(c => c.status === 'Pending').length;
+            document.getElementById('pendingMembers').textContent = pendingCount;
+
+            const overdueCount = collections.filter(c => c.status === 'Overdue').length;
+            document.getElementById('overdueMembers').textContent = overdueCount;
+
+            // Render calendar
+            renderCollectionCalendar();
+
+            // Render recent collections
+            renderRecentCollections();
+        }
+
+        function renderCollectionCalendar() {
+            const calendar = document.getElementById('collectionCalendar');
+            const collections = getCollections();
+            const today = new Date();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+
+            let calendarHTML = '<div style="margin-bottom: 1rem;"><strong>' + new Date(currentYear, currentMonth).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) + '</strong></div>';
+            calendarHTML += '<div class="calendar">';
+
+            const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayLabels.forEach(day => {
+                calendarHTML += `<div class="calendar-day-label">${day}</div>`;
+            });
+
+            for (let i = 0; i < firstDay; i++) {
+                calendarHTML += '<div class="calendar-day" style="opacity: 0.3;"></div>';
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const hasCollection = collections.some(c => c.date === dateStr);
+                calendarHTML += `<div class="calendar-day ${hasCollection ? 'collection' : ''}">${day}</div>`;
+            }
+
+            calendarHTML += '</div>';
+            calendar.innerHTML = calendarHTML;
+        }
+
+        function renderRecentCollections() {
+            const collections = getCollections().sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+            const members = getMembers();
+            const container = document.getElementById('recentCollections');
+
+            if (collections.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>No collections recorded yet</p></div>';
+                return;
+            }
+
+            container.innerHTML = collections.map(c => {
+                const member = members.find(m => m.id == c.memberId);
+                return `
+                    <div class="member-item ${c.status.toLowerCase()}">
+                        <div class="member-info">
+                            <h4>${member ? member.name : 'Unknown'}</h4>
+                            <p>${c.date} | Week ${c.week}</p>
+                        </div>
+                        <div class="member-amount">
+                            <div class="amount">₹${c.amount}</div>
+                            <span class="status-badge ${c.status.toLowerCase()}">${c.status}</span>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                                <button class="btn btn-primary btn-sm" onclick="editCollection(${c.id})">Edit</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCollection(${c.id})">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function switchReport(reportType) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(reportType).classList.add('active');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            updateReports();
+        }
+
+        function updateReports() {
+            const members = getMembers();
+            const collections = getCollections();
+
+            // Summary Report
+            const totalTarget = members.reduce((sum, m) => sum + m.amount, 0);
+            const totalCollected = collections.reduce((sum, c) => sum + c.amount, 0);
+            const percentage = totalTarget > 0 ? Math.round((totalCollected / totalTarget) * 100) : 0;
+
+            document.getElementById('rpt-total-members').textContent = members.length;
+            document.getElementById('rpt-target').textContent = '₹' + totalTarget.toLocaleString();
+            document.getElementById('rpt-collected').textContent = '₹' + totalCollected.toLocaleString();
+            document.getElementById('rpt-pending').textContent = '₹' + (totalTarget - totalCollected).toLocaleString();
+            document.getElementById('rpt-percentage').textContent = percentage + '%';
+
+            // Detailed Report
+            const detailedHTML = members.map(member => {
+                const memberCollections = collections.filter(c => c.memberId === member.id);
+                const memberTotal = memberCollections.reduce((sum, c) => sum + c.amount, 0);
+                const status = memberTotal >= member.amount ? 'paid' : 'pending';
+                return `
+                    <tr>
+                        <td><strong>${member.name}</strong></td>
+                        <td>${memberCollections.length}</td>
+                        <td>₹${memberTotal.toLocaleString()}</td>
+                        <td><span class="status-badge ${status}">${status === 'paid' ? 'Paid' : 'Pending'}</span></td>
+                    </tr>
+                `;
+            }).join('');
+            document.getElementById('detailedReport').innerHTML = detailedHTML;
+
+            // Weekly Report
+            const weeklyData = {};
+            collections.forEach(c => {
+                const week = `Week ${c.week}`;
+                if (!weeklyData[week]) {
+                    weeklyData[week] = { total: 0, members: new Set() };
+                }
+                weeklyData[week].total += c.amount;
+                weeklyData[week].members.add(c.memberId);
+            });
+
+            const weeklyHTML = Object.entries(weeklyData).map(([week, data]) => {
+                const percentage = Math.round((data.members.size / members.length) * 100);
+                return `
+                    <tr>
+                        <td><strong>${week}</strong></td>
+                        <td>₹${data.total.toLocaleString()}</td>
+                        <td>${data.members.size}/${members.length}</td>
+                        <td>${percentage}%</td>
+                    </tr>
+                `;
+            }).join('');
+            document.getElementById('weeklyReport').innerHTML = weeklyHTML || '<tr><td colspan="4" style="text-align: center;">No data available</td></tr>';
+        }
+
+        // Calculator Functions
+        let calcValue = '';
+
+        function calcInput(value) {
+            calcValue += value;
+            document.getElementById('calcDisplay').textContent = calcValue;
+        }
+
+        function calcClear() {
+            calcValue = '';
+            document.getElementById('calcDisplay').textContent = '0';
+        }
+
+        function calcBackspace() {
+            calcValue = calcValue.slice(0, -1);
+            document.getElementById('calcDisplay').textContent = calcValue || '0';
+        }
+
+        function calcEqual() {
+            try {
+                calcValue = eval(calcValue).toString();
+                document.getElementById('calcDisplay').textContent = calcValue;
+            } catch (e) {
+                document.getElementById('calcDisplay').textContent = 'Error';
+                calcValue = '';
+            }
+        }
+
+        function calculateChitDetails() {
+            const chitValue = parseFloat(document.getElementById('chitValue').value) || 0;
+            const numMembers = parseInt(document.getElementById('numMembers').value) || 0;
+            const duration = parseInt(document.getElementById('duration').value) || 0;
+
+            const monthlyPerMember = numMembers > 0 ? Math.round(chitValue / numMembers) : 0;
+            const totalAmount = chitValue * numMembers;
+
+            document.getElementById('monthlyPerMember').textContent = '₹' + monthlyPerMember.toLocaleString();
+            document.getElementById('totalAmount').textContent = '₹' + totalAmount.toLocaleString();
+            document.getElementById('interestRange').textContent = '2-5%';
+        }
+
+        function downloadCollectionPDF() {
+            try {
+                const { jsPDF } = window.jspdf;
+                const collections = getCollections();
+                const members = getMembers();
+                
+                // Create PDF document (portrait mode for simple table)
+                const doc = new jsPDF('p', 'mm', 'a4');
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                let yPosition = 15;
+
+                // Professional Header Background
+                doc.setFillColor(30, 64, 175);
+                doc.rect(0, 0, pageWidth, 20, 'F');
+
+                // Title with white text
+                doc.setFontSize(20);
+                doc.setTextColor(255, 255, 255);
+                doc.setFont(undefined, 'bold');
+                doc.text('💰 YUVAMITRA CHITFUND', pageWidth / 2, 12, { align: 'center' });
+
+                yPosition = 25;
+
+                // Report Date and Period
+                doc.setFontSize(10);
+                doc.setTextColor(100, 116, 139);
+                doc.setFont(undefined, 'normal');
+                doc.text(`Report Date: ${new Date().toLocaleDateString('en-IN')}`, 15, yPosition);
+
+                yPosition += 10;
+
+                // Collection Details Section Header
+                doc.setFillColor(30, 64, 175);
+                doc.rect(10, yPosition - 4, pageWidth - 20, 7, 'F');
+                doc.setFontSize(11);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(255, 255, 255);
+                doc.text('COLLECTION RECORDS', 15, yPosition + 1);
+
+                yPosition += 10;
+
+                // Prepare table data - only collections (not member-wise summary)
+                const tableData = [];
+                
+                collections.forEach((collection, index) => {
+                    const member = members.find(m => m.id === collection.memberId);
+                    tableData.push([
+                        (index + 1).toString(),
+                        member ? member.name : 'Unknown',
+                        `${collection.amount.toLocaleString('en-IN')}`,
+                        collection.date,
+                        collection.status
+                    ]);
+                });
+
+                // Create table with collections
+                if (tableData.length > 0) {
+                    doc.autoTable({
+                        startY: yPosition,
+                        head: [['S.No', 'Member Name', 'Collected Amount', 'Collection Date', 'Status']],
+                        body: tableData,
+                        headStyles: {
+                            fillColor: [30, 64, 175],
+                            textColor: [255, 255, 255],
+                            fontStyle: 'bold',
+                            fontSize: 10,
+                            halign: 'center',
+                            cellPadding: 4
+                        },
+                        bodyStyles: {
+                            fontSize: 9,
+                            textColor: [30, 40, 59],
+                            cellPadding: 3
+                        },
+                        alternateRowStyles: {
+                            fillColor: [245, 245, 247]
+                        },
+                        columnStyles: {
+                            0: { halign: 'center', cellWidth: 12 },
+                            1: { halign: 'left', cellWidth: 60 },
+                            2: { halign: 'right', cellWidth: 35 },
+                            3: { halign: 'center', cellWidth: 30 },
+                            4: { halign: 'center', cellWidth: 25 }
+                        },
+                        margin: { left: 10, right: 10 },
+                        didDrawPage: function(data) {
+                            // Add footer with page number
+                            doc.setFontSize(8);
+                            doc.setTextColor(150, 150, 150);
+                            doc.text(`Page ${data.pageNumber}`, pageWidth / 2, pageHeight - 8, { align: 'center' });
+                        }
+                    });
+
+                    // Add Total Amount Collected at the bottom
+                    yPosition = doc.lastAutoTable.finalY + 10;
+                    
+                    const totalCollected = collections.reduce((sum, c) => sum + c.amount, 0);
+                    
+                    // Total Amount Box
+                    doc.setFillColor(13, 148, 136);
+                    doc.rect(10, yPosition, pageWidth - 20, 12, 'F');
+                    doc.setFontSize(12);
+                    doc.setFont(undefined, 'bold');
+                    doc.setTextColor(255, 255, 255);
+                    doc.text(`Total Amount Collected: ₹${totalCollected.toLocaleString('en-IN')}`, pageWidth / 2, yPosition + 7.5, { align: 'center' });
+                } else {
+                    doc.setFontSize(11);
+                    doc.setTextColor(100, 116, 139);
+                    doc.text('No collections recorded yet', 15, yPosition + 10);
+                }
+
+                // Footer with company info
+                doc.setFontSize(8);
+                doc.setTextColor(150, 150, 150);
+                doc.setFont(undefined, 'normal');
+                const footerY = pageHeight - 10;
+                doc.text('Generated: ' + new Date().toLocaleString('en-IN'), 15, footerY);
+                doc.text('YUVAMITRA CHITFUND', pageWidth / 2, footerY, { align: 'center' });
+
+                // Save PDF with proper filename
+                const fileName = `YUVAMITRA_Collections_${new Date().toISOString().split('T')[0]}.pdf`;
+                doc.save(fileName);
+                showSuccessMessage('✅ Collection PDF downloaded successfully!');
+            } catch (error) {
+                console.error('PDF Download Error:', error);
+                showSuccessMessage('⚠ Error generating PDF. Please try again!');
+            }
+        }
+
+        function downloadPDF() {
+            try {
+                const { jsPDF } = window.jspdf;
+                const collections = getCollections();
+                const members = getMembers();
+                
+                // Create PDF document (portrait mode for simple table)
+                const doc = new jsPDF('p', 'mm', 'a4');
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                let yPosition = 15;
+
+                // Professional Header Background
+                doc.setFillColor(30, 64, 175);
+                doc.rect(0, 0, pageWidth, 20, 'F');
+
+                // Title with white text
+                doc.setFontSize(20);
+                doc.setTextColor(255, 255, 255);
+                doc.setFont(undefined, 'bold');
+                doc.text('💰 YUVAMITRA CHITFUND', pageWidth / 2, 12, { align: 'center' });
+
+                yPosition = 25;
+
+                // Report Date and Period
+                doc.setFontSize(10);
+                doc.setTextColor(100, 116, 139);
+                doc.setFont(undefined, 'normal');
+                doc.text(`Report Date: ${new Date().toLocaleDateString('en-IN')}`, 15, yPosition);
+
+                yPosition += 10;
+
+                // Collection Details Section Header
+                doc.setFillColor(30, 64, 175);
+                doc.rect(10, yPosition - 4, pageWidth - 20, 7, 'F');
+                doc.setFontSize(11);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(255, 255, 255);
+                doc.text('COLLECTION RECORDS', 15, yPosition + 1);
+
+                yPosition += 10;
+
+                // Prepare table data - only collections (not member-wise summary)
+                const tableData = [];
+                
+                collections.forEach((collection, index) => {
+                    const member = members.find(m => m.id === collection.memberId);
+                    tableData.push([
+                        (index + 1).toString(),
+                        member ? member.name : 'Unknown',
+                        `${collection.amount.toLocaleString('en-IN')}`,
+                        collection.date,
+                        collection.status
+                    ]);
+                });
+
+                // Create table with collections
+                if (tableData.length > 0) {
+                    doc.autoTable({
+                        startY: yPosition,
+                        head: [['S.No', 'Member Name', 'Collected Amount', 'Collection Date', 'Status']],
+                        body: tableData,
+                        headStyles: {
+                            fillColor: [30, 64, 175],
+                            textColor: [255, 255, 255],
+                            fontStyle: 'bold',
+                            fontSize: 10,
+                            halign: 'center',
+                            cellPadding: 4
+                        },
+                        bodyStyles: {
+                            fontSize: 9,
+                            textColor: [30, 40, 59],
+                            cellPadding: 3
+                        },
+                        alternateRowStyles: {
+                            fillColor: [245, 245, 247]
+                        },
+                        columnStyles: {
+                            0: { halign: 'center', cellWidth: 12 },
+                            1: { halign: 'left', cellWidth: 60 },
+                            2: { halign: 'right', cellWidth: 35 },
+                            3: { halign: 'center', cellWidth: 30 },
+                            4: { halign: 'center', cellWidth: 25 }
+                        },
+                        margin: { left: 10, right: 10 },
+                        didDrawPage: function(data) {
+                            // Add footer with page number
+                            doc.setFontSize(8);
+                            doc.setTextColor(150, 150, 150);
+                            doc.text(`Page ${data.pageNumber}`, pageWidth / 2, pageHeight - 8, { align: 'center' });
+                        }
+                    });
+
+                    // Add Total Amount Collected at the bottom
+                    yPosition = doc.lastAutoTable.finalY + 10;
+                    
+                    const totalCollected = collections.reduce((sum, c) => sum + c.amount, 0);
+                    
+                    // Total Amount Box
+                    doc.setFillColor(13, 148, 136);
+                    doc.rect(10, yPosition, pageWidth - 20, 12, 'F');
+                    doc.setFontSize(12);
+                    doc.setFont(undefined, 'bold');
+                    doc.setTextColor(255, 255, 255);
+                    doc.text(`Total Amount Collected: ${totalCollected.toLocaleString('en-IN')}`, pageWidth / 2, yPosition + 7.5, { align: 'center' });
+                } else {
+                    doc.setFontSize(11);
+                    doc.setTextColor(100, 116, 139);
+                    doc.text('No collections recorded yet', 15, yPosition + 10);
+                }
+
+                // Footer with company info
+                doc.setFontSize(8);
+                doc.setTextColor(150, 150, 150);
+                doc.setFont(undefined, 'normal');
+                const footerY = pageHeight - 10;
+                doc.text('Generated: ' + new Date().toLocaleString('en-IN'), 15, footerY);
+                doc.text('YUVAMITRA CHITFUND', pageWidth / 2, footerY, { align: 'center' });
+
+                // Save PDF with proper filename
+                const fileName = `YUVAMITRA_Collections_${new Date().toISOString().split('T')[0]}.pdf`;
+                doc.save(fileName);
+                showSuccessMessage('✅ Collection PDF downloaded successfully!');
+            } catch (error) {
+                console.error('PDF Download Error:', error);
+                showSuccessMessage('⚠ Error generating PDF. Please try again!');
+            }
+        }
+
+        function showSuccessMessage(message) {
+            const msgEl = document.getElementById('successMessage');
+            msgEl.textContent = '✓ ' + message;
+            msgEl.classList.add('show');
+            setTimeout(() => msgEl.classList.remove('show'), 3000);
+        }
+
+        function filterCollectionsByWeek() {
+            const weekFilter = document.getElementById('weekFilter').value;
+            const collections = getCollections();
+            const members = getMembers();
+            const tbody = document.getElementById('collectionTable');
+
+            const filtered = weekFilter ? collections.filter(c => c.week == weekFilter) : collections;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem;">No collections for this week</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(c => {
+                const member = members.find(m => m.id == c.memberId);
+                return `
+                    <tr>
+                        <td>${c.date}</td>
+                        <td>${member ? member.name : 'Unknown'}</td>
+                        <td>₹${c.amount}</td>
+                        <td>Week ${c.week}</td>
+                        <td><span class="status-badge ${c.status.toLowerCase()}">${c.status}</span></td>
+                        <td>
+                            <button class="btn btn-primary btn-sm" onclick="editCollection(${c.id})">Edit</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteCollection(${c.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function filterCollectionsByMember() {
+            const memberFilter = document.getElementById('memberFilter').value;
+            const collections = getCollections();
+            const members = getMembers();
+            const tbody = document.getElementById('collectionTable');
+
+            const filtered = memberFilter ? collections.filter(c => c.memberId == memberFilter) : collections;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem;">No collections for this member</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(c => {
+                const member = members.find(m => m.id == c.memberId);
+                return `
+                    <tr>
+                        <td>${c.date}</td>
+                        <td>${member ? member.name : 'Unknown'}</td>
+                        <td>₹${c.amount}</td>
+                        <td>Week ${c.week}</td>
+                        <td><span class="status-badge ${c.status.toLowerCase()}">${c.status}</span></td>
+                        <td>
+                            <button class="btn btn-primary btn-sm" onclick="editCollection(${c.id})">Edit</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteCollection(${c.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            initializeData();
+            
+            // Show dashboard by default
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('dashboard').classList.add('active');
+            
+            // Mark dashboard button as active
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('.nav-btn:first-of-type').classList.add('active');
+            
+            // Load initial data
+            updateDashboard();
+            displayMembers();
+            displayCollections();
+            updateReports();
+            
+            // Setup member filter dropdown
+            const memberSelect = document.getElementById('memberFilter');
+            if (memberSelect) {
+                const members = getMembers();
+                memberSelect.innerHTML = '<option value="">All Members</option>' + members.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+            }
+        };
+    </script>
+</body>
+</html>
